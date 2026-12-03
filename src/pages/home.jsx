@@ -12,7 +12,6 @@ function Home() {
   const [origin, setOrigin] = useState("");
   const [destination, setDestination] = useState("");
   const [locations, setLocations] = useState([]);
-  const [fareData, setFareData] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
@@ -37,7 +36,6 @@ function Home() {
           console.log("Using fallback locations due to database error");
           // Fallback locations based on database table at the time
           setLocations(["Port of Spain", "San Fernando", "Arima", "Curepe"]);
-          setFareData([]); // Empty fare data, will need to fetch in FareResult
           setLoading(false);
           return;
         }
@@ -46,13 +44,10 @@ function Home() {
           console.warn("No data found in fares table");
           console.log("Using fallback locations - no data returned");
           setLocations(["Port of Spain", "San Fernando", "Arima", "Curepe"]);
-          setFareData([]);
           setLoading(false);
           return;
         }
 
-        // Store the complete fare data
-        setFareData(data);
         console.log("Fare data loaded:", data);
 
         // Extract unique locations from both origin and destination columns
@@ -72,13 +67,12 @@ function Home() {
         console.error("Unexpected error:", err);
         console.log("Using fallback locations due to unexpected error");
         setLocations(["Port of Spain", "San Fernando", "Arima", "Curepe"]);
-        setFareData([]);
         setLoading(false);
       }
     };
 
     fetchLocations();
-  }, [setFareData]);
+  }, []);
 
   const handleSubmit = () => {
     if (!origin || !destination) {
