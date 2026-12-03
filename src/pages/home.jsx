@@ -78,7 +78,7 @@ function Home() {
     };
 
     fetchLocations();
-  }, []);
+  }, [setFareData]);
 
   const handleSubmit = () => {
     if (!origin || !destination) {
