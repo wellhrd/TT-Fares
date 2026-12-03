@@ -12,7 +12,7 @@ function Home() {
   const [origin, setOrigin] = useState("");
   const [destination, setDestination] = useState("");
   const [locations, setLocations] = useState([]);
-  const [fareData, setFareData] = useState([]);
+  //const [fareData, setFareData] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 

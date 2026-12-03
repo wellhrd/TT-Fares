@@ -140,7 +140,7 @@ function AddFare() {
         .maybeSingle();
 
       // Insert new fare
-      const { data, error } = await supabase
+      const { error } = await supabase
         .from("fares")
         .insert([
           {
